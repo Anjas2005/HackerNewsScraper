@@ -1,6 +1,6 @@
 import requests, json, time
 from bs4 import BeautifulSoup
-
+from urllib.parse import urljoin
 def scrape():
     URL= "https://news.ycombinator.com/news"
     page= requests.get(URL)
@@ -18,6 +18,9 @@ def scrape():
             rank=rank.text
             titleline=row.find("span",class_="titleline")
             titleurl=titleline.a['href']
+            if not titleurl.startswith('http'):
+                complete_url = urljoin(URL, titleurl)
+                titleurl=complete_url
             titleline=titleline.a.text
             subtext_row= row.find_next_sibling("tr")
             score=subtext_row.find("span",class_="score")
@@ -41,8 +44,8 @@ def scrape():
     json_response=json.dumps(story,indent=4)
     print(json_response)
 
-    target_url="https://hackerblogbackend.onrender.com/BackendAPI/RecieveNews/"
-
+    target_url="https://hackerblogbackend.onrender.com/BackendAPI/RecieveNews/"  # FOr Server
+    # target_url="http://127.0.0.1:8000/BackendAPI/RecieveNews/"
     try:
         response= requests.post(target_url,json=story)
         response.raise_for_status()
