@@ -18,8 +18,8 @@ def scrape():
             rank=rank.text
             titleline=row.find("span",class_="titleline")
             titleurl=titleline.a['href']
-            if not titleurl.startswith('http'):
-                complete_url = urljoin(URL, titleurl)
+            if not titleurl.startswith(('http','https')):
+                complete_url = urljoin(URL,titleurl)
                 titleurl=complete_url
             titleline=titleline.a.text
             subtext_row= row.find_next_sibling("tr")
