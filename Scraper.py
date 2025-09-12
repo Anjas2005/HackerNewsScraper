@@ -61,6 +61,7 @@ def scrape():
 def main():
     interval = 60  # every 1 min
     print(f"🚀 Starting scraper with interval {interval}s")
+    print("https://hackerblogfrontend.onrender.com/")
     while True:
         try:
             scrape()
